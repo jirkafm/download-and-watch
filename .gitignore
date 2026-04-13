@@ -1,0 +1,12 @@
+node_modules/
+
+videos/*
+!videos/.gitkeep
+
+captions/*
+!captions/.gitkeep
+
+data/*
+!data/.gitkeep
+
+.superpowers/

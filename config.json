@@ -1,0 +1,12 @@
+{
+  "port": 3000,
+  "videosDir": "./videos",
+  "captionsDir": "./captions",
+  "ytDlpPath": "yt-dlp",
+  "subtitleDownloadEnabled": true,
+  "writeAutoSubtitles": true,
+  "subtitleLanguages": ["en"],
+  "historyFile": "./data/download-history.json",
+  "accessLogFile": "./data/access.log",
+  "activityLogFile": "./data/activity.log"
+}

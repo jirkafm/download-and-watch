@@ -1,0 +1,20 @@
+[Unit]
+Description=download-and-watch (yt-dlp web UI)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/download-and-watch
+ExecStart=/opt/download-and-watch/run-video-app.sh
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# Optional:
+# Environment=PORT=3000
+# Environment=CONFIG_PATH=/opt/download-and-watch/config.json
+
+[Install]
+WantedBy=multi-user.target

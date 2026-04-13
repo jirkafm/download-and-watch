@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>download-and-watch</title>
+  <script>
+    (() => {
+      try {
+        const primaryKey = 'download-and-watch.theme';
+        const legacyKey = 'video-download-app.theme';
+        const primary = localStorage.getItem(primaryKey);
+        const legacy = primary === null ? localStorage.getItem(legacyKey) : null;
+        const stored = primary !== null ? primary : legacy;
+        const preference = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+        const activeTheme = preference === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : preference;
+        document.documentElement.dataset.theme = activeTheme;
+      } catch {
+        document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>download-and-watch</h1>
+        <p>Manage and play server videos.</p>
+        <button id="openDownloadDialog" class="download-btn">Download</button>
+      </div>
+
+      <div class="metric">
+        <span>Downloaded Videos</span>
+        <strong id="videoCount">0</strong>
+      </div>
+
+      <div class="list-wrap">
+        <ul id="videoList" class="video-list"></ul>
+        <div id="emptyState" class="empty hidden">No videos yet. Use Download.</div>
+      </div>
+
+      <div class="history-wrap">
+        <div class="history-head">
+          <h2>Download History</h2>
+          <button id="clearHistoryBtn" class="history-clear-btn" title="Clear all history">Clear</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+
+      <div class="theme-control" aria-label="Color theme">
+        <span class="theme-control-label">Theme</span>
+        <button id="themeToggle" type="button" class="theme-toggle" aria-live="polite" aria-label="Theme: system">
+          System
+        </button>
+      </div>
+    </aside>
+
+    <main class="player-pane">
+      <div class="player-card">
+        <div class="player-title-row">
+          <h2 id="currentVideoTitle">No video selected</h2>
+        </div>
+        <video id="player" playsinline controls></video>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="downloadDialog" class="download-dialog">
+    <form id="downloadForm" method="dialog">
+      <h3>Bulk Download Videos</h3>
+      <p>Paste one video URL per line.</p>
+      <label class="visually-hidden" for="downloadUrls">Video URLs</label>
+      <textarea id="downloadUrls" rows="8" placeholder="https://example.com/video-1\nhttps://example.com/video-2"></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="cancelDialog">Cancel</button>
+        <button type="button" class="ghost" id="backgroundDownload">Download In Background</button>
+        <button type="submit" class="primary" id="confirmDownload">Start Download</button>
+      </div>
+      <p id="downloadStatus" class="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="removeDialog" class="download-dialog">
+    <form id="removeForm" method="dialog">
+      <h3>Remove Video</h3>
+      <p>Do you want to remove this video file?</p>
+      <p id="removeVideoName" class="remove-name"></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="cancelRemove">Cancel</button>
+        <button type="submit" class="primary danger" id="confirmRemove">Delete File</button>
+      </div>
+      <p id="removeStatus" class="status"></p>
+    </form>
+  </dialog>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

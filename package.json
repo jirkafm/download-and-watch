@@ -1,0 +1,16 @@
+{
+  "name": "download-and-watch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video downloader and player app using yt-dlp",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "./run-video-app.sh",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js && node --check public/theme.js && npm test"
+  }
+}
